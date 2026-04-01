@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizqi Azri — IT Professional & Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.06);
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #f0f0f8;
+    --muted: #6b6b80;
+    --glow: rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0,229,255,0.4);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.5;
+  }
+
+ 
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.7);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--accent3);
+    border: 1px solid var(--accent3);
+    padding: 4px 10px; border-radius: 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 720px; position: relative; }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  h1 .line1 { display: block; color: var(--text); }
+  h1 .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem; color: var(--muted);
+    font-weight: 300; max-width: 500px;
+    margin-bottom: 44px; line-height: 1.75;
+    opacity: 0; animation: fadeUp 0.6s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.8s forwards;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: #000;
+    border: none; cursor: none;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0,229,255,0.3);
+  }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border); cursor: none;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  
+  .ticker-wrap {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 14px 0;
+    background: rgba(0,229,255,0.02);
+  }
+  .ticker {
+    display: flex; gap: 60px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .ticker-item span { color: var(--accent); }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  
+  section { padding: 100px 60px; position: relative; z-index: 1; }
+
+  .section-header {
+    display: flex; align-items: flex-start;
+    gap: 24px; margin-bottom: 64px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    letter-spacing: 0.1em; padding-top: 6px;
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  
+  #about { background: var(--surface); border-top: 1px solid var(--border); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted); font-size: 1rem;
+    line-height: 1.8; font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.4s;
+  }
+  .stat-card:hover { border-color: rgba(0,229,255,0.2); transform: translateY(-4px); }
+  .stat-card:hover::before { height: 100%; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 2.5rem;
+    color: var(--accent); letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  
+  #experience { }
+
+  .exp-container {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    background: var(--card);
+    overflow: hidden;
+  }
+
+  .exp-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 0;
+  }
+
+  .exp-tab {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .exp-tab.active {
+    background: var(--card);
+    border-left: 2px solid var(--accent);
+  }
+  .exp-tab:hover:not(.active) { background: rgba(0,229,255,0.03); }
+
+  .exp-tab-company {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 0.9rem;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .exp-tab.active .exp-tab-company { color: var(--accent); }
+
+  .exp-tab-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .exp-content { padding: 40px 48px; }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.4rem;
+    color: var(--text); margin-bottom: 8px;
+  }
+
+  .exp-company-full {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem; color: var(--accent);
+    margin-bottom: 28px; letter-spacing: 0.05em;
+  }
+
+  .exp-items { list-style: none; }
+  .exp-items li {
+    color: var(--muted); font-size: 0.95rem;
+    font-weight: 300; line-height: 1.7;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .exp-items li:last-child { border-bottom: none; }
+  .exp-items li::before {
+    content: '→';
+    color: var(--accent); flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  
+  #skills { background: var(--surface); border-top: 1px solid var(--border); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .skill-category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .skill-category::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .skill-category:hover { border-color: rgba(0,229,255,0.15); transform: translateY(-4px); }
+  .skill-category:hover::after { transform: scaleX(1); }
+
+  .skill-cat-icon {
+    font-size: 1.8rem; margin-bottom: 16px;
+    display: block;
+  }
+
+  .skill-cat-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    color: var(--text); margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--glow);
+  }
+
+  
+  .tools-showcase {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px; margin-top: 60px;
+  }
+
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: none;
+    position: relative; overflow: hidden;
+  }
+  .tool-card:hover {
+    border-color: rgba(0,229,255,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px var(--glow);
+  }
+
+  .tool-icon {
+    font-size: 2rem; display: block; margin-bottom: 12px;
+  }
+
+  .tool-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--text);
+    letter-spacing: 0.05em;
+  }
+
+  .tool-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; color: var(--muted);
+    margin-top: 4px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  
+  #contact {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .contact-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .contact-sub {
+    color: var(--muted); font-weight: 300;
+    line-height: 1.8; margin-bottom: 40px;
+    max-width: 380px;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: none;
+  }
+  .contact-item:hover {
+    border-color: var(--accent);
+    transform: translateX(8px);
+  }
+
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    background: var(--glow);
+    border: 1px solid rgba(0,229,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem;
+  }
+
+  .contact-item-info {}
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 2px;
+  }
+  .contact-item-value {
+    font-size: 0.9rem; color: var(--text);
+    font-weight: 400;
+  }
+
+  .contact-visual {
+    position: relative;
+    height: 360px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .contact-circle {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,229,255,0.15);
+    position: absolute;
+    animation: spin 20s linear infinite;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-circle:nth-child(2) {
+    width: 300px; height: 300px;
+    animation-duration: 30s; animation-direction: reverse;
+    border-color: rgba(124,58,237,0.1);
+  }
+  .contact-circle:nth-child(3) {
+    width: 380px; height: 380px;
+    animation-duration: 40s;
+    border-color: rgba(0,229,255,0.05);
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .contact-core {
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    position: relative; z-index: 2;
+  }
+
+  .dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .dot-1 { top: -4px; left: 50%; }
+  .dot-2 { bottom: -4px; right: 50%; }
+
+  
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-right {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+  }
+
+  .footer-right span { color: var(--accent); }
+
+  
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  
+  .skill-bars { margin-top: 32px; }
+  .skill-bar-item { margin-bottom: 20px; }
+  .skill-bar-header {
+    display: flex; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .skill-bar-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--text);
+    letter-spacing: 0.06em;
+  }
+  .skill-bar-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+  }
+  .skill-bar-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 1.4s cubic-bezier(0.19,1,0.22,1);
+  }
+
+  
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .tools-showcase { grid-template-columns: repeat(3, 1fr); }
+    .exp-container { grid-template-columns: 1fr; }
+    .exp-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .tools-showcase { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 200; transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+
+<nav>
+  <a href="#hero" class="nav-logo">MRA<span style="color:var(--muted)">.</span>IRW</a>
+  <div class="nav-links">
+    <a href="#about">Tentang</a>
+    <a href="#experience">Pengalaman</a>
+    <a href="#skills">Keahlian</a>
+    <a href="#contact">Kontak</a>
+  </div>
+  <div class="nav-badge">Available for Hire</div>
+</nav>
+
+
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">IT Professional · Virtual Assistant</div>
+    <h1>
+      <span class="line1">Mohammad</span>
+      <span class="line2">Rizqi Azri</span>
+    </h1>
+    <p class="hero-desc">
+      Tenaga profesional yang berorientasi pada hasil dengan <strong>hampir 2 tahun pengalaman</strong> sebagai IT Support. Ahli dalam manajemen jaringan, server, dan troubleshooting — siap mendukung operasional digital bisnis Anda.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hubungi Saya</a>
+      <a href="#experience" class="btn-secondary">Lihat Pengalaman</a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item"><span>✦</span> IT Support & Troubleshooting</span>
+    <span class="ticker-item"><span>✦</span> Network Management</span>
+    <span class="ticker-item"><span>✦</span> Virtual Assistant</span>
+    <span class="ticker-item"><span>✦</span> Server Administration</span>
+    <span class="ticker-item"><span>✦</span> Graphic Design</span>
+    <span class="ticker-item"><span>✦</span> Remote Work Ready</span>
+    <span class="ticker-item"><span>✦</span> Administrasi Digital</span>
+    <span class="ticker-item"><span>✦</span> IT Support & Troubleshooting</span>
+    <span class="ticker-item"><span>✦</span> Network Management</span>
+    <span class="ticker-item"><span>✦</span> Virtual Assistant</span>
+    <span class="ticker-item"><span>✦</span> Server Administration</span>
+    <span class="ticker-item"><span>✦</span> Graphic Design</span>
+    <span class="ticker-item"><span>✦</span> Remote Work Ready</span>
+    <span class="ticker-item"><span>✦</span> Administrasi Digital</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 —</span>
+    <h2 class="section-title">Tentang <em>Saya</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Saya adalah <strong>IT Support Specialist</strong> yang berpengalaman dengan rekam jejak solid dalam pengelolaan infrastruktur teknologi perusahaan — mulai dari jaringan, server, hingga troubleshooting hardware dan software.</p>
+      <p>Selama hampir <strong>dua tahun</strong> berkarier di lingkungan profesional, saya telah mengembangkan kemampuan teknis yang kuat sekaligus soft skill yang esensial: komunikasi efektif, manajemen tugas simultan, dan adaptabilitas tinggi dalam berbagai kondisi kerja.</p>
+      <p>Saat ini saya terbuka untuk peluang sebagai <strong>Virtual Assistant, IT Support,</strong> atau peran administrasi digital — baik remote maupun on-site.</p>
+
+      <div class="skill-bars" style="margin-top:36px;">
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">IT Support & Troubleshooting</span>
+            <span class="skill-bar-pct">90%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Network & Server Management</span>
+            <span class="skill-bar-pct">85%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Administrasi Digital</span>
+            <span class="skill-bar-pct">80%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name">Komunikasi & Kolaborasi Tim</span>
+            <span class="skill-bar-pct">85%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Tahun Pengalaman</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Bidang Keahlian</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Tech Tools Dikuasai</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Komitmen & Dedikasi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">02 —</span>
+    <h2 class="section-title">Pengalaman <em>Kerja</em></h2>
+  </div>
+
+  <div class="exp-container reveal">
+    <div class="exp-sidebar">
+      <div class="exp-tab active" id="tab-1">
+        <div class="exp-tab-company">UD.Zacyndo</div>
+        <div class="exp-tab-period">2020</div>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Head Store of Pabrik Sepatu Safety Ozero</div>
+      <div class="exp-company-full">Ozero · Full-time · 2020</div>
+      <ul class="exp-items">
+        <li>Mengatur Barang Masuk dan Barang keluar.</li>
+        <li>Pembukuan Stok perbulan.</li>
+        <li>Berkomunikasi aktif dengan konsumen secara online maupun offline.</li>
+        <li>Mempromosikan perushaan langsung dengan klien hingga deal.</li>
+        <li>Mengatur Pemasukan dan Pengeluaran tiap bulan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-container reveal">
+    <div class="exp-sidebar">
+      <div class="exp-tab active" id="tab-1">
+        <div class="exp-tab-company">PT Regarsport</div>
+        <div class="exp-tab-period">2021 — 2024</div>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">IT Staff — Network & Server</div>
+      <div class="exp-company-full">PT Regarsport Industri Indonesia · Full-time · 2021 – 2024</div>
+      <ul class="exp-items">
+        <li>Mengelola sistem, jaringan (Network), dan server perusahaan secara menyeluruh untuk mendukung operasional sehari-hari.</li>
+        <li>Menangani troubleshooting hardware dan software secara efisien, memastikan downtime minimal dan produktivitas terjaga.</li>
+        <li>Mendukung operasional harian perusahaan dengan memastikan infrastruktur IT berjalan optimal dan andal.</li>
+        <li>Mengelola banyak tugas secara simultan dengan skala prioritas yang terstruktur, tanpa mengorbankan kualitas.</li>
+        <li>Bekerja secara mandiri dan adaptif dalam lingkungan yang dinamis, termasuk menangani situasi darurat teknis.</li>
+      </ul>
+    </div>
+  </div>
+
+   <div class="exp-container reveal">
+    <div class="exp-sidebar">
+      <div class="exp-tab active" id="tab-1">
+        <div class="exp-tab-company">Sido Agung Group</div>
+        <div class="exp-tab-period">2024</div>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Sales representative</div>
+      <div class="exp-company-full">Sido Agung Group · Full-time · 2024</div>
+      <ul class="exp-items">
+        <li>Mengatur stok tersedia.</li>
+        <li>Penjualan Barang secara langung ke konsumen.</li>
+        <li>Berkomunikasi aktif dengan konsumen secara online maupun offline.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-container reveal">
+    <div class="exp-sidebar">
+      <div class="exp-tab active" id="tab-1">
+        <div class="exp-tab-company">Ndalem Bangun Sentosa</div>
+        <div class="exp-tab-period">2025</div>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Graphic Design</div>
+      <div class="exp-company-full">Ndalem Bangun Sentosa · Full-time · 2025</div>
+      <ul class="exp-items">
+        <li>Design banner dan brosur perumahan.</li>
+        <li>Pembuatan konten rutin untuk Reels IG,Tiktok,Dan Facebook.</li>
+        <li>Survey lokasi secara rutin untuk menemukan ide kreatif terbaru.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03 —</span>
+    <h2 class="section-title">Keahlian <em>&amp; Tools</em></h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">🔧</span>
+      <div class="skill-cat-title">IT Support & Troubleshooting</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Hardware Diagnosis</span>
+        <span class="skill-tag">Software Repair</span>
+        <span class="skill-tag">OS Troubleshoot</span>
+        <span class="skill-tag">Incident Response</span>
+        <span class="skill-tag">Help Desk</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">🌐</span>
+      <div class="skill-cat-title">Manajemen Sistem & Jaringan</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Network Admin</span>
+        <span class="skill-tag">Server Management</span>
+        <span class="skill-tag">LAN/WAN Setup</span>
+        <span class="skill-tag">Monitoring</span>
+        <span class="skill-tag">Routing Config</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">💼</span>
+      <div class="skill-cat-title">Administrasi Digital</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Document Management</span>
+        <span class="skill-tag">Scheduling</span>
+        <span class="skill-tag">Data Entry</span>
+        <span class="skill-tag">Email Management</span>
+        <span class="skill-tag">Reporting</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">🎨</span>
+      <div class="skill-cat-title">Graphic Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Visual Design</span>
+        <span class="skill-tag">Layout</span>
+        <span class="skill-tag">Branding Assets</span>
+        <span class="skill-tag">Digital Media</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">🤝</span>
+      <div class="skill-cat-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Komunikasi Efektif</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Manajemen Waktu</span>
+        <span class="skill-tag">Kerja Tim</span>
+        <span class="skill-tag">Teliti</span>
+        <span class="skill-tag">Remote Work</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <span class="skill-cat-icon">💬</span>
+      <div class="skill-cat-title">Bahasa</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Bahasa Indonesia — Native</span>
+        <span class="skill-tag">English — Pasif</span>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-bar-name" style="font-size:0.7rem">Bahasa Indonesia</span>
+            <span class="skill-bar-pct">100%</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="100"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div style="margin-top:64px;">
+    <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:8px;letter-spacing:-0.01em;" class="reveal">Tech Stack & Tools</h3>
+    <p style="color:var(--muted);font-size:0.9rem;font-weight:300;margin-bottom:0;" class="reveal">Platform dan teknologi yang saya kuasai secara profesional.</p>
+  </div>
+  <div class="tools-showcase">
+    <div class="tool-card reveal">
+      <span class="tool-icon">🪟</span>
+      <div class="tool-name">Windows</div>
+      <div class="tool-type">OS</div>
+    </div>
+    <div class="tool-card reveal">
+      <span class="tool-icon">🐧</span>
+      <div class="tool-name">Linux</div>
+      <div class="tool-type">OS</div>
+    </div>
+    <div class="tool-card reveal">
+      <span class="tool-icon">📦</span>
+      <div class="tool-name">Winbox</div>
+      <div class="tool-type">Network Tool</div>
+    </div>
+    <div class="tool-card reveal">
+      <span class="tool-icon">🔵</span>
+      <div class="tool-name">Cisco</div>
+      <div class="tool-type">Networking</div>
+    </div>
+    <div class="tool-card reveal">
+      <span class="tool-icon">⚙️</span>
+      <div class="tool-name">Hardware & SW Install</div>
+      <div class="tool-type">IT Operations</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;">04 — Kontak</div>
+      <h2 class="contact-headline">Mari <em style="font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Bekerja</em><br>Bersama</h2>
+      <p class="contact-sub">Saya terbuka untuk diskusi mengenai peluang kerja, kolaborasi, atau sekadar berbagi informasi terkait industri IT. Jangan ragu menghubungi saya!</p>
+
+      <div class="contact-items">
+        <a href="mailto:kirayrizqi00@gmail.com" class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-info">
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">kirayrizqi00@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://wa.me/62895810811123" class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-info">
+            <div class="contact-item-label">WhatsApp / Telepon</div>
+            <div class="contact-item-value">+62 895-8108-11123</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-info">
+            <div class="contact-item-label">Lokasi</div>
+            <div class="contact-item-value">Wonogiri, Jawa Tengah, Indonesia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-visual reveal">
+      <div class="contact-circle">
+        <div class="dot dot-1"></div>
+      </div>
+      <div class="contact-circle">
+        <div class="dot dot-2"></div>
+      </div>
+      <div class="contact-circle"></div>
+      <div class="contact-core">💻</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">© 2025 Mohammad Rizqi Azri Irwansyah — All rights reserved</div>
+  <div class="footer-right">Built with ❤ · Wonogiri, Indonesia · <span>Available Now</span></div>
+</footer>
+
+<script>
+
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  document.querySelectorAll('a, button, .tool-card, .stat-card, .skill-category, .contact-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px';
+      cursor.style.height = '18px';
+      ring.style.width = '50px';
+      ring.style.height = '50px';
+      ring.style.borderColor = 'rgba(0,229,255,0.7)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(0,229,255,0.4)';
+    });
+  });
+
+
+  const pb = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    pb.style.width = pct + '%';
+  });
+
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          setTimeout(() => {
+            bar.style.width = bar.dataset.width + '%';
+          }, 300);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.about-text, .skill-category').forEach(el => barObserver.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
